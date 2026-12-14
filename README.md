@@ -1,25 +1,31 @@
-# Hi, I'm Lihui Yu
+# 你好，我是余立辉（Lihui Yu）
 
-Software Development Engineer in Test (SDET) focused on **cloud IaaS / SDN quality engineering, test reliability automation, CI/CD diagnostics, and evidence-gated AI QA workflows**.
+**云计算测试开发工程师（SDET）** —— 专注 **IaaS / SDN 云网络测试、异步状态与故障恢复验证、CI/Nightly 自动化排障、以及可工程落地的 AI 辅助测试门禁**。
 
-## Featured Open-Source Engineering Demos
+---
 
-### 1. [sdet-ci-diag-toolkit](https://github.com/lihui88-A11Y/sdet-ci-diag-toolkit)
-Practical SDET utilities built with Python (zero external dependencies, full automated checks):
-- **CI First-Failure Diagnoser (`ci_diag/`)**: Locates the earliest root assertion/infra/script failure and prevents late JUnit/artifact upload errors from masking real defects.
-- **Diff Risk & False-Green Mapper (`change_impact/`)**: Maps `git diff` paths to targeted regression suites while flagging deleted assertions, added `@skip`, and swallowed exceptions.
-- **Async Cleanup & HTML Defect Reporter (`ui_reporter/`)**: Demonstrates bounded polling, guaranteed `finally` cleanup on failure, and `Partial/Unknown`-safe HTML defect reporting.
+## 我把日常测开痛点做成了哪两个可运行公开作品？
 
-### 2. [qa-agent-workflow-portfolio](https://github.com/lihui88-A11Y/qa-agent-workflow-portfolio) *(Private preview — ready to open on request)*
-Evidence-gated QA orchestration demo preventing AI agents from falsely marking unverified runs as `PASS`:
-- Local synthetic async IaaS API (`127.0.0.1`) testing HTTP 202 vs terminal resource state and cleanup retry recovery.
-- Append-only `direct_recorded` observation ledger isolated from independently reviewed release state.
-- Adversarial false-pass benchmark (`10/10` trap interception) + Skill contract verification.
+> 下面两个项目全部使用 **Python 3.10+ 标准库** 编写，**零外部依赖、`git clone` 后一条命令即可在本地跑通**，并已接入 GitHub Actions 自动测试（不含任何公司源码、内部地址或敏感数据）。
 
-## Core Focus Areas
+### 1. [sdet-ci-diag-toolkit](https://github.com/lihui88-A11Y/sdet-ci-diag-toolkit) — 测开高频排障与质量防呆工具箱（Public）
+解决测开工程中最常见的 4 类“浪费时间”和“假通过”问题：
+- **CI 首错定位（`ci_diag/`）**：防止后置步骤（如上传 JUnit 报告 502）掩盖前面真正的业务断言失败；证据不足时返回 `unknown`，拒绝瞎猜。
+- **Diff 影响面与假绿检测（`change_impact/`）**：根据 `git diff` 精准映射回归范围（改文档不乱跑数据库回归），并抓出“删断言 / 加 `@skip` / 吞异常”的假绿提交。
+- **异步必清理示范（`tests/test_async_fixture_cleanup.py`）**：用本地 HTTP 服务演示有界轮询与 `try...finally` 异常必清理，杜绝测试脏数据残留。
+- **证据完整度报告门禁（`ui_reporter/`）**：生成单文件 XSS 安全 HTML 缺陷报告，缺终态强制降级为 `PARTIAL` / `UNKNOWN`，不允许强写 `PASS`。
 
-- **Cloud & Network Testing**: Asynchronous task state machines, control-plane vs data-plane validation, resource reservation/cleanup, HA failover recovery.
-- **Test Engineering**: Python (`unittest` / `pytest`), API/CLI/Web automation, fixture cleanup guarantees, CI/Nightly failure triage.
-- **AI Reliability in QA**: Structured contracts, SHA-256 evidence digests, and deterministic gates over prompt-only workflows.
+### 2. [qa-agent-workflow-portfolio](https://github.com/lihui88-A11Y/qa-agent-workflow-portfolio) — 防 AI 谎报通过的证据门禁系统（Private 预览，可按需开放）
+解决用 AI 辅助跑长周期云平台测试时“上下文遗忘、只看 HTTP 202 就报成功、拿过期评审交差”的问题：
+- **本地合成异步 IaaS 靶场**：模拟创建虚拟机 `202`、任务卡在 `Pending`、清理超时查实重试等 7 个正反例。
+- **业务终态与哈希门禁**：校验创建/清理双侧终态，并校验评审与证据 SHA-256 指纹绑定。
+- **直接入账 vs 发布授权隔离账本**：支持日常测试快速入账（`direct_recorded`），但绝不把未独立复核的记录当成可发版 `PASS`。
+- **对抗评测集**：内置 10 条专坑 AI 的假 PASS 陷阱用例（`10/10` 拦截）。
 
-> Note: All public repositories use independently implemented synthetic models and anonymized sample fixtures; no employer source code, internal endpoints, or credentials are included.
+---
+
+## 核心技术方向
+
+- **云平台与网络测试**：异步任务状态机、控制面与数据面一致性校验、硬件直通资源生命周期（分配/预留/释放）、HA 故障切换与恢复。
+- **测试开发与 CI 治理**：Python（`unittest` / `pytest`）、API/Web 自动化、异常恢复与清理机制、Jenkins/GitLab CI 首错诊断。
+- **AI 工程可靠性**：用结构化契约、内容摘要和确定性门禁约束 AI 输出，而不是只写 Prompt。
