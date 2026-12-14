@@ -43,10 +43,6 @@
 | 界面 / 后端一致性 | 页面说“成功”但后端还卡着时判定失败；报告缺终态不准写 PASS |
 | 组合用例生成 | Pairwise + 约束剪枝，24 种组合压缩到 7 条且 100% 两两覆盖 |
 
-### 🌐 [chrome-translate-plugin](https://github.com/lihui88-A11Y/chrome-translate-plugin)：Chrome 划词翻译扩展
-
-Manifest V3 右键菜单扩展，选中文字一键跳转有道 / 百度 / 腾讯 / Google / DeepL 翻译。
-
 ---
 
 ## 技术方向
