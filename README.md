@@ -13,14 +13,18 @@
 - **CI 首错定位（`ci_diag/`）**：防止后置步骤（如上传 JUnit 报告 502）掩盖前面真正的业务断言失败；证据不足时返回 `unknown`，拒绝瞎猜。
 - **Diff 影响面与假绿检测（`change_impact/`）**：根据 `git diff` 精准映射回归范围（改文档不乱跑数据库回归），并抓出“删断言 / 加 `@skip` / 吞异常”的假绿提交。
 - **异步必清理示范（`tests/test_async_fixture_cleanup.py`）**：用本地 HTTP 服务演示有界轮询与 `try...finally` 异常必清理，杜绝测试脏数据残留。
-- **证据完整度报告门禁（`ui_reporter/`）**：生成单文件 XSS 安全 HTML 缺陷报告，缺终态强制降级为 `PARTIAL` / `UNKNOWN`，不允许强写 `PASS`。
+- **证据完整度报告门禁（`ui_reporter/`）**：含本地交互靶场 `/ui` 与 Playwright 探针，缺终态强制降级为 `PARTIAL` / `UNKNOWN`，不允许强写 `PASS`。
+- **约束组合测试矩阵（`matrix_designer/`）**：Pairwise 两两组合覆盖 + 非法业务状态自动剪枝，压缩用例数量。
 
 ### 2. [qa-agent-workflow-portfolio](https://github.com/lihui88-A11Y/qa-agent-workflow-portfolio) — 防 AI 谎报通过的证据门禁系统（Private 预览，可按需开放）
 解决用 AI 辅助跑长周期云平台测试时“上下文遗忘、只看 HTTP 202 就报成功、拿过期评审交差”的问题：
 - **本地合成异步 IaaS 靶场**：模拟创建虚拟机 `202`、任务卡在 `Pending`、清理超时查实重试等 7 个正反例。
 - **业务终态与哈希门禁**：校验创建/清理双侧终态，并校验评审与证据 SHA-256 指纹绑定。
 - **直接入账 vs 发布授权隔离账本**：支持日常测试快速入账（`direct_recorded`），但绝不把未独立复核的记录当成可发版 `PASS`。
-- **对抗评测集**：内置 10 条专坑 AI 的假 PASS 陷阱用例（`10/10` 拦截）。
+- **Skill 防污染治理 & 断点续跑模拟**：`governance_demo/` 演示未审批/篡改拒装，`deploy_sim/` 演示中断续跑与设备安全预检。
+
+### 3. [chrome-translate-plugin](https://github.com/lihui88-A11Y/chrome-translate-plugin) — 轻量 Chrome MV3 划词翻译扩展（Public）
+面向个人日常研发阅读英文文档的 Chrome Manifest V3 右键翻译小扩展。
 
 ---
 
